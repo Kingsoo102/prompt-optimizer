@@ -1,4 +1,5 @@
 import { Sparkle } from './icons'
+import { Logo } from './Logo'
 
 export default function Navigation() {
   return (
@@ -7,20 +8,17 @@ export default function Navigation() {
       style={{ padding: 'clamp(12px, 3vw, 16px) clamp(16px, 6vw, 120px)' }}
     >
       {/* Brand */}
-      <div
-        className="font-schibsted text-black"
-        style={{ fontWeight: 600, fontSize: 'clamp(18px, 5vw, 24px)', letterSpacing: '-1.44px' }}
-      >
-        Logoipsum
-      </div>
+      <Logo />
 
-      {/* Active tab */}
+      {/* Model chip */}
       <div
-        className="flex items-center gap-1.5 font-schibsted text-black"
-        style={{ fontWeight: 500, fontSize: 'clamp(13px, 3.5vw, 16px)', letterSpacing: '-0.2px' }}
+        className="flex items-center gap-1.5 text-white"
+        style={{ background: '#0e1311', borderRadius: 999, padding: '6px 12px' }}
       >
-        <Sparkle width={15} height={15} />
-        Prompt Optimizer
+        <Sparkle width={13} height={13} />
+        <span className="font-schibsted" style={{ fontWeight: 500, fontSize: 'clamp(12px, 3vw, 13px)', letterSpacing: '-0.2px' }}>
+          Opus 4.8
+        </span>
       </div>
     </nav>
   )
