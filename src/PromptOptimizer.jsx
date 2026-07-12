@@ -3,6 +3,7 @@ import { motion } from 'motion/react'
 import { Sparkle, ArrowUp, Clipboard, Check } from './icons'
 import { TextEffect } from './components/TextEffect'
 import { AnimatedGroup } from './components/AnimatedGroup'
+import { ThinkingDots } from './components/ThinkingDots'
 
 const MAX_CHARS = 6000
 const TYPE_CHARS_PER_SEC = 220 // reveal speed for the optimized output
@@ -180,7 +181,8 @@ export default function PromptOptimizer() {
               disabled={!canSubmit}
               whileHover={canSubmit ? { scale: 1.03 } : undefined}
               whileTap={canSubmit ? { scale: 0.96 } : undefined}
-              transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+              animate={loading ? { opacity: [1, 0.6, 1] } : { opacity: canSubmit ? 1 : 0.5 }}
+              transition={loading ? { duration: 1.1, repeat: Infinity, ease: 'easeInOut' } : { type: 'spring', stiffness: 400, damping: 25 }}
               className="inline-flex items-center gap-2 border-0 cursor-pointer text-white font-schibsted"
               style={{
                 background: '#000',
@@ -188,7 +190,6 @@ export default function PromptOptimizer() {
                 padding: '10px 16px',
                 fontSize: 14,
                 fontWeight: 500,
-                opacity: canSubmit ? 1 : 0.5,
               }}
             >
               {loading ? 'Optimizing…' : 'Optimize'}
@@ -242,9 +243,11 @@ export default function PromptOptimizer() {
               <span style={{ color: '#c0392b' }}>{error}</span>
             ) : shown ? (
               shown
+            ) : loading ? (
+              <ThinkingDots />
             ) : (
               <span style={{ color: 'rgba(0,0,0,0.35)' }}>
-                {loading ? 'Thinking…' : 'Your optimized prompt will appear here.'}
+                Your optimized prompt will appear here.
               </span>
             )}
           </div>
